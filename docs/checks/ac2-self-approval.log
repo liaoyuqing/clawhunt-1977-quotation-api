@@ -1,8 +1,8 @@
-﻿python : C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning:
- The configuration option "asyncio_default_fixture_loop_scope" is unset.
-At E:\AI接单\Clawhunt\delivery\work\1977\run_evidence.ps1:9 char:1
-+ python -m pytest tests/test_ac2_self_approval.py -v 2>&1 | Out-File - ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+﻿python.exe : C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarn
+ing: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:756
++ ... oreach($p in $pairs){ $out = & python -m pytest $p[0] -v 2>&1 | Out-S ...
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (C:\Users\Admini...cope" is unset.:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
@@ -20,13 +20,17 @@ rootdir: E:\AI接单\Clawhunt\delivery\work\1977\project
 configfile: pytest.ini
 plugins: asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
-collecting ... collected 6 items
+collecting ... collected 9 items
 
-tests/test_ac2_self_approval.py::test_creator_cannot_approve_own_quote PASSED [ 16%]
-tests/test_ac2_self_approval.py::test_creator_cannot_reject_own_quote PASSED [ 33%]
-tests/test_ac2_self_approval.py::test_creator_cannot_approve_own_quote_without_approve_permission PASSED [ 50%]
-tests/test_ac2_self_approval.py::test_other_approver_can_approve PASSED  [ 66%]
-tests/test_ac2_self_approval.py::test_approve_twice_returns_conflict PASSED [ 83%]
+tests/test_ac2_self_approval.py::test_creator_cannot_approve_own_quote PASSED [ 11%]
+tests/test_ac2_self_approval.py::test_creator_cannot_reject_own_quote PASSED [ 22%]
+tests/test_ac2_self_approval.py::test_creator_cannot_approve_own_quote_without_approve_permission PASSED [ 33%]
+tests/test_ac2_self_approval.py::test_other_approver_can_approve PASSED  [ 44%]
+tests/test_ac2_self_approval.py::test_approve_twice_returns_conflict PASSED [ 55%]
+tests/test_ac2_self_approval.py::test_missing_roles_header_is_unauthenticated PASSED [ 66%]
+tests/test_ac2_self_approval.py::test_missing_actor_id_header_is_unauthenticated PASSED [ 77%]
+tests/test_ac2_self_approval.py::test_creator_without_roles_cannot_approve_via_defaults PASSED [ 88%]
 tests/test_ac2_self_approval.py::test_creator_cannot_submit_other_draft PASSED [100%]
 
-============================= 6 passed in 11.05s ==============================
+============================= 9 passed in 11.15s ==============================
+
