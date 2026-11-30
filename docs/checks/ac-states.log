@@ -1,0 +1,10 @@
+AC1 | number format | expected=Q-<site_code>-<yyyyMM>-<4 digits> | actual=Q-SITE-A-202611-0001 | evidence=docs/checks/ac1-concurrent-numbering.log
+AC1 | sequence per site+month | expected=0001,0002,0003 | actual=0001,0002,0003 | evidence=docs/checks/ac1-concurrent-numbering.log
+AC1 | 20 concurrent approvals | expected=20 distinct sequential ids (1..20) | actual=verified by pytest test_ac1 (20 threads) | evidence=docs/checks/ac1-concurrent-numbering.log
+AC2 | creator approves own quote | expected=403 self_approval_forbidden | actual=403 self_approval_forbidden | evidence=docs/checks/ac2-self-approval.log
+AC2 | creator rejects own quote | expected=403 self_approval_forbidden | actual=403 self_approval_forbidden | evidence=docs/checks/ac2-self-approval.log
+AC3 | total_fen in body ignored | expected=total_fen=102600 | actual=total_fen=102600 | evidence=docs/checks/ac3-ignored-amount.log
+AC3 | warn log recorded | expected=WARNING mentioning total_fen | actual=请求体携带金额字段，已忽略并以引擎计算值为准：fields=total_fen quote_id=- | evidence=docs/checks/ac3-ignored-amount.log
+AC3 | ignored fields echoed in response | expected=total_fen | actual=total_fen | evidence=docs/checks/ac3-ignored-amount.log
+AC4 | job before valid_until | expected=expired=0 | actual=expired=0 | evidence=docs/checks/ac4-expiry-job.log
+AC4 | job after valid_until | expected=expired=1 | actual=expired=1 | evidence=docs/checks/ac4-expiry-job.log
