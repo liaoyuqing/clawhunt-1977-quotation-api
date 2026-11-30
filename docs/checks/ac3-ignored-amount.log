@@ -1,8 +1,8 @@
-﻿python : C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning:
- The configuration option "asyncio_default_fixture_loop_scope" is unset.
-At E:\AI接单\Clawhunt\delivery\work\1977\run_evidence.ps1:11 char:1
-+ python -m pytest tests/test_ac3_ignored_amount.py -v -o log_cli=true  ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+﻿python.exe : C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarn
+ing: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:756
++ ... oreach($p in $pairs){ $out = & python -m pytest $p[0] -v 2>&1 | Out-S ...
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (C:\Users\Admini...cope" is unset.:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
@@ -22,18 +22,10 @@ plugins: asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
 collecting ... collected 4 items
 
-tests/test_ac3_ignored_amount.py::test_total_fen_in_body_is_ignored_and_warn_logged 
--------------------------------- live log call --------------------------------
-WARNING  app.quotes:quotes.py:80 请求体携带金额字段，已忽略并以引擎计算值为准：fields=total_fen quote_id=-
-PASSED                                                                   [ 25%]
-tests/test_ac3_ignored_amount.py::test_amount_field_inside_line_is_ignored 
--------------------------------- live log call --------------------------------
-WARNING  app.quotes:quotes.py:80 请求体携带金额字段，已忽略并以引擎计算值为准：fields=lines[0].price,lines[0].unit_price_fen quote_id=-
-PASSED                                                                   [ 50%]
-tests/test_ac3_ignored_amount.py::test_create_draft_ignores_body_total_fen 
--------------------------------- live log call --------------------------------
-WARNING  app.quotes:quotes.py:80 请求体携带金额字段，已忽略并以引擎计算值为准：fields=total_fen quote_id=-
-PASSED                                                                   [ 75%]
+tests/test_ac3_ignored_amount.py::test_total_fen_in_body_is_ignored_and_warn_logged PASSED [ 25%]
+tests/test_ac3_ignored_amount.py::test_amount_field_inside_line_is_ignored PASSED [ 50%]
+tests/test_ac3_ignored_amount.py::test_create_draft_ignores_body_total_fen PASSED [ 75%]
 tests/test_ac3_ignored_amount.py::test_amount_field_name_detection_unit PASSED [100%]
 
-============================== 4 passed in 6.29s ==============================
+============================== 4 passed in 4.35s ==============================
+
