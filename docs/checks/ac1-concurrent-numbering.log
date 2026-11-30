@@ -1,8 +1,8 @@
-﻿python : C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning:
- The configuration option "asyncio_default_fixture_loop_scope" is unset.
-At E:\AI接单\Clawhunt\delivery\work\1977\run_evidence.ps1:7 char:1
-+ python -m pytest tests/test_ac1_concurrent_numbering.py -v 2>&1 | Out ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+﻿python.exe : C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarn
+ing: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:756
++ ... oreach($p in $pairs){ $out = & python -m pytest $p[0] -v 2>&1 | Out-S ...
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (C:\Users\Admini...cope" is unset.:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
@@ -24,4 +24,5 @@ collecting ... collected 1 item
 
 tests/test_ac1_concurrent_numbering.py::test_concurrent_approval_numbers_are_sequential_and_unique PASSED [100%]
 
-============================= 1 passed in 30.31s ==============================
+============================= 1 passed in 21.85s ==============================
+
