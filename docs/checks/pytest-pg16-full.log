@@ -1,8 +1,8 @@
-﻿python : C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning:
- The configuration option "asyncio_default_fixture_loop_scope" is unset.
-At E:\AI接单\Clawhunt\delivery\work\1977\run_evidence.ps1:5 char:1
-+ python -m pytest -q 2>&1 | Out-File -Encoding utf8 'docs\checks\pytes ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~
+﻿python.exe : C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarn
+ing: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:1007
++ ... elect-Object -Last 1))) }; $full = & python -m pytest -q 2>&1 | Out-S ...
++                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (C:\Users\Admini...cope" is unset.:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
@@ -12,5 +12,6 @@ n order to avoid unexpected behavior in the future. Valid fixture loop scopes ar
 age", "session". Set it to "fixture-scope" to keep the current behavior.
 
   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
-...........................                                              [100%]
-27 passed in 98.13s (0:01:38)
+..............................                                           [100%]
+30 passed in 47.05s
+
