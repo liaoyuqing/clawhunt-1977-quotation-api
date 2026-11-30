@@ -1,10 +1,26 @@
-AC1 | number format | expected=Q-<site_code>-<yyyyMM>-<4 digits> | actual=Q-SITE-A-202611-0001 | evidence=docs/checks/ac1-concurrent-numbering.log
-AC1 | sequence per site+month | expected=0001,0002,0003 | actual=0001,0002,0003 | evidence=docs/checks/ac1-concurrent-numbering.log
-AC1 | 20 concurrent approvals | expected=20 distinct sequential ids (1..20) | actual=verified by pytest test_ac1 (20 threads) | evidence=docs/checks/ac1-concurrent-numbering.log
-AC2 | creator approves own quote | expected=403 self_approval_forbidden | actual=403 self_approval_forbidden | evidence=docs/checks/ac2-self-approval.log
-AC2 | creator rejects own quote | expected=403 self_approval_forbidden | actual=403 self_approval_forbidden | evidence=docs/checks/ac2-self-approval.log
-AC3 | total_fen in body ignored | expected=total_fen=102600 | actual=total_fen=102600 | evidence=docs/checks/ac3-ignored-amount.log
-AC3 | warn log recorded | expected=WARNING mentioning total_fen | actual=请求体携带金额字段，已忽略并以引擎计算值为准：fields=total_fen quote_id=- | evidence=docs/checks/ac3-ignored-amount.log
-AC3 | ignored fields echoed in response | expected=total_fen | actual=total_fen | evidence=docs/checks/ac3-ignored-amount.log
-AC4 | job before valid_until | expected=expired=0 | actual=expired=0 | evidence=docs/checks/ac4-expiry-job.log
-AC4 | job after valid_until | expected=expired=1 | actual=expired=1 | evidence=docs/checks/ac4-expiry-job.log
+字段说明：AC编号 | 状态项 | expected=期望值 | actual=实测值 | evidence=证据文件。凡「actual」标注 PASSED 的，断言在对应测试函数体内，日志给出该用例名与最终 passed 计数。
+AC1 | 编号格式 | expected=Q-<site_code>-<yyyyMM>-<4 位流水> | actual=Q-SITE-A-202611-0001（断言 test_concurrent_approval_numbers_are_sequential_and_unique 内 re.match 通过） | evidence=docs/checks/ac1-concurrent-numbering.log
+AC1 | 站点+月度流水从 0001 起递增 | expected=0001,0002,0003 | actual=0001,0002,0003 | evidence=docs/checks/ac1-concurrent-numbering.log
+AC1 | 20 线程并发审批 | expected=20 个互不相同且为 1..20 的流水，errors 为空 | actual=len(results)==20 且 seqs==list(range(1,21))，断言 PASSED | evidence=docs/checks/ac1-concurrent-numbering.log
+AC1 | 真实 PG 行锁语义（SQLite 轨道显式跳过，不造假） | expected=1 passed | actual=1 passed in 21.85s | evidence=docs/checks/ac1-concurrent-numbering.log
+AC2 | 创建人审批自己的单价 | expected=403 self_approval_forbidden | actual=403 self_approval_forbidden（test_creator_cannot_approve_own_quote PASSED） | evidence=docs/checks/ac2-self-approval.log
+AC2 | 创建人驳回自己的单价 | expected=403 self_approval_forbidden | actual=403 self_approval_forbidden（test_creator_cannot_reject_own_quote PASSED） | evidence=docs/checks/ac2-self-approval.log
+AC2 | 缺少 X-Actor-Roles 头 | expected=401 unauthenticated | actual=401 unauthenticated（test_missing_roles_header_is_unauthenticated PASSED） | evidence=docs/checks/ac2-self-approval.log
+AC2 | 缺少 X-Actor-Id 头 | expected=401 unauthenticated | actual=401 unauthenticated（test_missing_actor_id_header_is_unauthenticated PASSED） | evidence=docs/checks/ac2-self-approval.log
+AC2 | 创建人省略角色头去审批 | expected=401 unauthenticated（若是 403 则说明仍存在缺省授权） | actual=401 unauthenticated（test_creator_without_roles_cannot_approve_via_defaults PASSED） | evidence=docs/checks/ac2-self-approval.log
+AC2 | 他人审批通过（反向） | expected=200 approved 且 quote_no 以 Q- 开头 | actual=200 approved Q- 开头编号（test_other_approver_can_approve PASSED） | evidence=docs/checks/ac2-self-approval.log
+AC2 | 重复审批（反向） | expected=409 quote_not_pending | actual=409 quote_not_pending（test_approve_twice_returns_conflict PASSED） | evidence=docs/checks/ac2-self-approval.log
+AC2 | 非创建人提交他人草稿（反向） | expected=403 | actual=403（test_creator_cannot_submit_other_draft PASSED） | evidence=docs/checks/ac2-self-approval.log
+AC2 | 本文件测试结果 | expected=9 passed | actual=9 passed in 11.15s | evidence=docs/checks/ac2-self-approval.log
+AC3 | 请求体 total_fen 被忽略、以引擎值为准 | expected=291600（3×120000，premium 9000bp，24 月再 1000bp），且不等于 99999999 | actual=断言通过，PASSED | evidence=docs/checks/ac3-ignored-amount.log
+AC3 | 明细行内金额字段被忽略 | expected=lines[0].unit_price_fen 与 lines[0].price 都在 ignored_amount_fields 中 | actual=两者都在，PASSED | evidence=docs/checks/ac3-ignored-amount.log
+AC3 | 落库路径同样以引擎值为准 | expected=total_fen=102600 且不等于 42424242 | actual=102600，PASSED | evidence=docs/checks/ac3-ignored-amount.log
+AC3 | WARNING 日志记录被忽略字段 | expected=logger app.quotes 的 WARNING 含 total_fen 与「忽略」 | actual=WARNING app.quotes:quotes.py:80 请求体携带金额字段，已忽略并以引擎计算值为准：fields=total_fen quote_id=-（日志原文） | evidence=docs/checks/ac3-ignored-amount.log
+AC3 | 反向：不含金额的字段不误报 | expected=find_ignored_amount_fields 返回空列表 | actual=[]，PASSED | evidence=docs/checks/ac3-ignored-amount.log
+AC3 | 本文件测试结果 | expected=4 passed | actual=4 passed in 4.35s | evidence=docs/checks/ac3-ignored-amount.log
+AC4 | 有效期前跑过期任务 | expected=expired=0 | actual=expired=0（test_expire_job_is_noop_before_valid_until PASSED） | evidence=docs/checks/ac4-expiry-job.log
+AC4 | 有效期后跑过期任务 | expected=expired=2 scanned=2（approved、sent 各 1，draft 不动） | actual=expired=2 scanned=2 且 draft.status 仍为 draft（test_expire_job_marks_overdue_approved_and_sent PASSED） | evidence=docs/checks/ac4-expiry-job.log
+AC4 | 反向：pending_approval/rejected/voided/draft 不受影响 | expected=expired=0 且四条状态不变 | actual=expired=0，四条状态未改写（test_expire_job_only_touches_approved_and_sent PASSED） | evidence=docs/checks/ac4-expiry-job.log
+AC4 | 本文件测试结果 | expected=3 passed | actual=3 passed in 8.13s | evidence=docs/checks/ac4-expiry-job.log
+ALL | PG16 全量回归 | expected=30 passed | actual=30 passed in 47.05s | evidence=docs/checks/pytest-pg16-full.log
+ALL | 数据库版本与迁移后表 | expected=PostgreSQL 16.x | actual=PostgreSQL 16.16 on x86_64-pc-linux-gnu；迁移后表 alembic_version, quote, quote_event, quote_number_counter, quote_rule_set | evidence=docs/checks/pg16-version.log
